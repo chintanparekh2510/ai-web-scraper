@@ -1,0 +1,52 @@
+# AI Web Scraper Configuration
+
+# Crawling settings
+crawling:
+  max_pages: 1000  # Maximum number of pages to crawl (0 for unlimited)
+  max_depth: 10    # Maximum depth from root URL
+  delay_between_requests: 1.0  # Seconds to wait between requests
+  timeout: 30      # Request timeout in seconds
+  respect_robots_txt: true
+  
+# Content extraction settings
+content:
+  extract_main_content: true
+  remove_navigation: true
+  remove_ads: true
+  remove_comments: true
+  min_text_length: 50  # Minimum text length to include
+  
+# OCR settings
+ocr:
+  enabled: true
+  language: 'eng'  # Tesseract language code
+  config: '--psm 6'  # Page segmentation mode
+  min_image_size: 100  # Minimum image dimensions (pixels)
+  max_image_size: 2000  # Maximum image dimensions (pixels)
+  supported_formats: ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp']
+  
+# Output settings
+output:
+  format: 'markdown'
+  single_file: true
+  include_metadata: true
+  include_urls: true
+  include_timestamps: true
+  
+# Filtering settings
+filters:
+  exclude_extensions: ['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.zip', '.rar']
+  exclude_patterns:
+    - '/admin/'
+    - '/login/'
+    - '/logout/'
+    - '/search?'
+    - '#'
+  include_patterns: []  # If specified, only URLs matching these patterns will be crawled
+  
+# Browser settings (for JavaScript-heavy sites)
+browser:
+  use_selenium: false  # Set to true for JavaScript-heavy sites
+  headless: true
+  window_size: [1920, 1080]
+  wait_time: 3  # Seconds to wait for page load
